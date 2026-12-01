@@ -8,11 +8,14 @@ Run these commands from the repository root with JDK 21 and Gradle 9.6.1. For th
 
 ```sh
 gradle -p LifxTools :app:assembleDebug
+gradle -p LifxTools :app:assembleRelease
 gradle -p LifxTools :app:testDebugUnitTest
 gradle -p LifxJava test
 ```
 
-The debug APK is written to `LifxTools/app/build/outputs/apk/debug/`. Test reports are in `LifxTools/app/build/reports/tests/testDebugUnitTest/` and `LifxJava/build/reports/tests/test/`. Both suites run on the JVM without a device, emulator, or lights. The Android suite covers persisted alarm type IDs, type selection, and step timing. The Java suite checks LAN packet encoding and decoding, product lookup, and extended multizone support.
+The debug APK is written to `LifxTools/app/build/outputs/apk/debug/`. Test reports are in `LifxTools/app/build/reports/tests/testDebugUnitTest/` and `LifxJava/build/reports/tests/test/`. Both suites run on the JVM without a device, emulator, or lights. The Android suite covers alarm timing and types, saved scene steps, preferences backup and restore, and serialization of device and animation data. Tests that use Android APIs run under Robolectric on API 35. The Java suite checks LAN packet encoding and decoding, product lookup, and extended multizone support.
+
+Release builds use R8 to optimize, shrink, and obfuscate code and remove unused resources. The unsigned APK is in `LifxTools/app/build/outputs/apk/release/`. Keep the matching `LifxTools/app/build/outputs/mapping/release/mapping.txt` with each signed release so stack traces can be retraced. Test the signed release on a device with the local-network checks below and verify that navigation, saved presets, and animation dialogs still work.
 
 ## Android app
 

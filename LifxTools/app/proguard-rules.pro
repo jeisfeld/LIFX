@@ -1,21 +1,36 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# FragmentManager records concrete fragment names in saved Android state.
+-keep class de.jeisfeld.lifx.app.** extends androidx.fragment.app.Fragment {
+    public <init>();
+}
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Bundle and Intent arguments use Java serialization for devices and color data.
+# Preserve their class names, serializable fields, and explicit version IDs.
+-keep class de.jeisfeld.lifx.lan.** implements java.io.Serializable {
+    static final long serialVersionUID;
+    !static !transient <fields>;
+}
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# Some color payloads are anonymous subclasses instantiated in the Android app.
+-keep class de.jeisfeld.lifx.app.** extends de.jeisfeld.lifx.lan.type.MultizoneColors {
+    static final long serialVersionUID;
+    !static !transient <fields>;
+}
+-keep class de.jeisfeld.lifx.app.** extends de.jeisfeld.lifx.lan.type.TileColors {
+    static final long serialVersionUID;
+    !static !transient <fields>;
+}
+-keep class de.jeisfeld.lifx.app.** extends de.jeisfeld.lifx.lan.type.TileChainColors {
+    static final long serialVersionUID;
+    !static !transient <fields>;
+}
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# These enums cross the same boundary directly or as fields of a payload.
+-keep enum de.jeisfeld.lifx.app.animation.AnimationData$AnimationType { *; }
+-keep enum de.jeisfeld.lifx.app.storedcolors.StoredColorsDialogFragment$StoreColorType { *; }
+-keep enum de.jeisfeld.lifx.app.storedcolors.StoredColorsViewAdapter$MultizoneOrientation { *; }
+-keep enum de.jeisfeld.lifx.lan.animation.MultizoneMoveDefinition$Direction { *; }
+-keep enum de.jeisfeld.lifx.lan.animation.TileChainWaveDefinition$Direction { *; }
+-keep enum de.jeisfeld.lifx.lan.animation.TileChainWaveDefinition$Form { *; }
+-keep enum de.jeisfeld.lifx.lan.type.Product { *; }
+-keep enum de.jeisfeld.lifx.lan.type.TileInfo$Rotation { *; }
+-keep enum de.jeisfeld.lifx.lan.type.Vendor { *; }

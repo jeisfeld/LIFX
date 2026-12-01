@@ -728,9 +728,10 @@ public class Light extends Device implements Serializable {
 	}
 
 	/**
-	 * A holder for animation thread.
+	 * A holder that can be serialized with the light while keeping its running thread transient.
 	 */
-	private static class AnimationThreadHolder {
+	private static class AnimationThreadHolder implements Serializable {
+		private static final long serialVersionUID = 1L;
 		/**
 		 * The animation thread.
 		 */
