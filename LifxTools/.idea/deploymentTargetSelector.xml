@@ -4,10 +4,10 @@
     <selectionStates>
       <SelectionState runConfigName="app">
         <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2026-10-28T09:53:48.978404200Z">
+        <DropdownSelection timestamp="2026-10-28T12:58:56.597606200Z">
           <Target type="DEFAULT_BOOT">
             <handle>
-              <DeviceId pluginId="Default" identifier="serial=Handy-Galaxy-S23:5555;connection=75c313ff" />
+              <DeviceId pluginId="Default" identifier="serial=Tablet-Galaxy-Tab-S6:5555;connection=8716e94e" />
             </handle>
           </Target>
         </DropdownSelection>
