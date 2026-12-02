@@ -17,6 +17,8 @@ The debug APK is written to `LifxTools/app/build/outputs/apk/debug/`. Test repor
 
 Release builds use R8 to optimize, shrink, and obfuscate code and remove unused resources. The unsigned APK is in `LifxTools/app/build/outputs/apk/release/`. Keep the matching `LifxTools/app/build/outputs/mapping/release/mapping.txt` with each signed release so stack traces can be retraced. Test the signed release on a device with the local-network checks below and verify that navigation, saved presets, and animation dialogs still work.
 
+For Google Play, build the release AAB with `gradle -p LifxTools :app:bundleRelease`. The bundle includes native function symbols when its native libraries provide them. Builds without native libraries have no native symbols to upload. To resolve a warning for an older version code, use symbols that match the native binaries in that exact release.
+
 ## Android app
 
 - [MainActivity](LifxTools/app/src/main/java/de/jeisfeld/lifx/app/MainActivity.java) hosts navigation and requests local network access where required. On Android 17 (API 37) and later, LAN operations require the runtime `ACCESS_LOCAL_NETWORK` permission. The app checks it at UI and background service entry points.
