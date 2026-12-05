@@ -112,6 +112,7 @@
     <string name="pref_title_night_mode">Dark Mode</string>
     <string name="pref_default_night_mode" translatable="false">-1</string>
     <string name="pref_title_dummy_setting_battery_optimizations">Configure battery optimizations</string>
+    <string name="toast_open_app_battery_settings_manually">In Android Settings, open Apps, select LifxTools, then open its battery settings.</string>
     <string name="pref_title_dummy_export">Export all settings</string>
     <string name="pref_title_dummy_import">Import all settings</string>
 

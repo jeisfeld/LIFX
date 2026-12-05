@@ -9,6 +9,7 @@
     <string name="pref_title_use_wakelock">Mantenha-se acordado com a animação</string>
     <string name="pref_title_night_mode">Modo escuro</string>
     <string name="pref_title_dummy_setting_battery_optimizations">Configurar otimizações de bateria</string>
+    <string name="toast_open_app_battery_settings_manually">Nas definições do Android, abra Aplicações, selecione LifxTools e abra as definições de bateria da aplicação.</string>
     <string name="pref_title_dummy_export">Exportar todas as configurações</string>
     <string name="pref_title_dummy_import">Importar todas as configurações</string>
 
