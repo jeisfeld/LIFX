@@ -1,8 +1,10 @@
 package de.jeisfeld.lifx.app.settings;
 
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.PowerManager;
 import android.provider.Settings;
@@ -32,6 +34,12 @@ import de.jeisfeld.lifx.os.Logger;
  * Fragment for settings.
  */
 public class SettingsFragment extends PreferenceFragmentCompat {
+	/**
+	 * Action exported by AOSP Settings from Android 12 for a package's battery usage page.
+	 * This action is outside the public SDK, so use App info if it is unavailable.
+	 */
+	private static final String ACTION_VIEW_ADVANCED_POWER_USAGE_DETAIL = "android.settings.VIEW_ADVANCED_POWER_USAGE_DETAIL";
+
 	/**
 	 * The filename prefix of the file for export/import preferences.
 	 */
@@ -64,18 +72,42 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 		Preference batteryOptimizationPreference = findPreference(getString(R.string.key_pref_dummy_setting_battery_optimizations));
 		assert batteryOptimizationPreference != null;
 		batteryOptimizationPreference.setOnPreferenceClickListener(preference -> {
-			PowerManager pm = (PowerManager) getContext().getSystemService(Context.POWER_SERVICE);
-			Intent intent = new Intent();
-			if (pm.isIgnoringBatteryOptimizations(getContext().getPackageName())) {
-				intent.setAction(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
-			}
-			else {
-				intent.setAction(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS);
-				intent.setData(Uri.parse("package:" + getContext().getPackageName()));
-			}
-			startActivity(intent);
+			openBatteryOptimizationSettings(requireActivity());
 			return true;
 		});
+	}
+
+	/**
+	 * Open the battery settings for this app.
+	 *
+	 * @param context The activity context.
+	 */
+	static void openBatteryOptimizationSettings(final Context context) {
+		String packageName = context.getPackageName();
+		Uri packageUri = Uri.fromParts("package", packageName, null);
+		Intent intent;
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+			intent = new Intent(ACTION_VIEW_ADVANCED_POWER_USAGE_DETAIL, packageUri);
+		}
+		else {
+			PowerManager powerManager = context.getSystemService(PowerManager.class);
+			intent = powerManager.isIgnoringBatteryOptimizations(packageName)
+					? new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+					: new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, packageUri);
+		}
+
+		try {
+			context.startActivity(intent);
+		}
+		catch (ActivityNotFoundException | SecurityException e) {
+			try {
+				context.startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, packageUri));
+			}
+			catch (ActivityNotFoundException | SecurityException fallbackError) {
+				Logger.error(fallbackError);
+				DialogUtil.displayToast(context, R.string.toast_open_app_battery_settings_manually);
+			}
+		}
 	}
 
 	/**
